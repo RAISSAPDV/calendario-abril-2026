@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calendário Editorial — Abril 2026 — @ocacadordetitulos</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#f5f5f2;color:#1a1a1a;padding:1.5rem}
+.wrap{max-width:1100px;margin:0 auto}
+.top{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:1rem;gap:12px;flex-wrap:wrap}
+.ttl{font-size:20px;font-weight:500;color:#1a1a1a}
+.sub{font-size:13px;color:#666;margin-top:3px}
+.leg{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.li{display:flex;align-items:center;gap:5px;font-size:12px;color:#555}
+.ld{width:9px;height:9px;border-radius:50%}
+.dow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-bottom:4px}
+.dl{text-align:center;font-size:12px;color:#999;padding:4px 0;font-weight:500}
+.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.cell{background:#fff;border:0.5px solid #e0ddd5;border-radius:8px;padding:7px;min-height:160px;display:flex;flex-direction:column;gap:4px}
+.cell:hover{border-color:#bbb}
+.dnum{font-size:13px;font-weight:500;color:#1a1a1a;margin-bottom:2px;flex-shrink:0}
+.dnum.fer{color:#854F0B}
+.block{border-radius:4px;padding:5px 6px;cursor:pointer;transition:filter .1s}
+.block:hover{filter:brightness(.93)}
+.blabel{font-size:10px;font-weight:600;margin-bottom:2px;opacity:.7;letter-spacing:.03em}
+.btext{font-size:11px;line-height:1.35;word-break:break-word}
+.b-eng{background:#E6F1FB;color:#0C447C}
+.b-con{background:#E1F5EE;color:#085041}
+.b-aut{background:#EEEDFE;color:#3C3489}
+.b-cvr{background:#FAECE7;color:#712B13}
+.b-sto{background:#FBEAF0;color:#72243E}
+.b-evt{background:#FAEEDA;color:#633806}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.35);z-index:99}
+.overlay.open{display:flex;align-items:center;justify-content:center}
+.modal{background:#fff;border:0.5px solid #ccc;border-radius:12px;padding:1.5rem;width:380px;max-width:95vw;max-height:90vh;overflow-y:auto}
+.mhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.mtitle{font-size:15px;font-weight:500;color:#1a1a1a}
+.mclose{background:none;border:none;font-size:20px;cursor:pointer;color:#888;line-height:1;padding:0 4px}
+.mrow{margin-bottom:12px}
+.mlabel{font-size:11px;font-weight:600;color:#999;text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px;display:flex;align-items:center;gap:6px}
+.mbadge{font-size:10px;padding:2px 7px;border-radius:4px}
+.mrow textarea{width:100%;font-size:13px;padding:7px 9px;border-radius:6px;border:0.5px solid #ccc;background:#fafafa;color:#1a1a1a;resize:vertical;min-height:52px;line-height:1.4;font-family:inherit}
+.mrow select,.mrow input{width:100%;font-size:13px;padding:7px 9px;border-radius:6px;border:0.5px solid #ccc;background:#fafafa;color:#1a1a1a;font-family:inherit}
+.mrow textarea:focus,.mrow select:focus,.mrow input:focus{outline:none;border-color:#7F77DD}
+.mbtns{display:flex;gap:8px;margin-top:16px}
+.mbtns button{flex:1;padding:9px;font-size:13px;border-radius:8px;border:0.5px solid #ccc;cursor:pointer;background:#f5f5f2;color:#1a1a1a;font-family:inherit}
+.mbtns button.save{background:#EEEDFE;color:#3C3489;border-color:#AFA9EC;font-weight:500}
+.mbtns button:hover{filter:brightness(.95)}
+.save-bar{display:flex;align-items:center;gap:10px;margin-top:1rem;padding:10px 14px;background:#fff;border:0.5px solid #e0ddd5;border-radius:8px;font-size:13px;color:#555;flex-wrap:wrap}
+.save-bar button{padding:7px 16px;font-size:12px;border-radius:6px;border:0.5px solid #AFA9EC;background:#EEEDFE;color:#3C3489;cursor:pointer;font-family:inherit;font-weight:500}
+.save-bar button:hover{background:#dddcf6}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <div>
+      <div class="ttl">Abril 2026 — @ocacadordetitulos</div>
+      <div class="sub">Clique em qualquer bloco para editar · use "Baixar versão editada" para salvar suas alterações</div>
+    </div>
+  </div>
+  <div class="leg">
+    <div class="li"><div class="ld" style="background:#378ADD"></div>Engajamento</div>
+    <div class="li"><div class="ld" style="background:#1D9E75"></div>Conexão</div>
+    <div class="li"><div class="ld" style="background:#7F77DD"></div>Autoridade</div>
+    <div class="li"><div class="ld" style="background:#D85A30"></div>Conversão</div>
+    <div class="li"><div class="ld" style="background:#D4537E"></div>Story</div>
+    <div class="li"><div class="ld" style="background:#BA7517"></div>Evento</div>
+  </div>
+  <div class="dow">
+    <div class="dl">Qua</div><div class="dl">Qui</div><div class="dl">Sex</div>
+    <div class="dl">Sáb</div><div class="dl">Dom</div><div class="dl">Seg</div><div class="dl">Ter</div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="save-bar">
+    <span>Após editar, clique para baixar o arquivo atualizado com todas as suas alterações salvas:</span>
+    <button onclick="exportHTML()">&#8681; Baixar versão editada</button>
+  </div>
+</div>
+
+<div class="overlay" id="overlay">
+  <div class="modal">
+    <div class="mhead">
+      <div class="mtitle" id="m-title"></div>
+      <button class="mclose" onclick="closeModal()">×</button>
+    </div>
+    <div class="mrow">
+      <div class="mlabel">Reel <span class="mbadge" id="m-ri-badge"></span></div>
+      <textarea id="m-reel" rows="2"></textarea>
+      <select id="m-ri" style="margin-top:5px">
+        <option>Engajamento</option><option>Conexão</option><option>Autoridade</option><option>Conversão</option>
+      </select>
+    </div>
+    <div class="mrow">
+      <div class="mlabel">Estático <span class="mbadge" id="m-ei-badge"></span></div>
+      <textarea id="m-est" rows="2"></textarea>
+      <select id="m-ei" style="margin-top:5px">
+        <option>Engajamento</option><option>Conexão</option><option>Autoridade</option><option>Conversão</option>
+      </select>
+    </div>
+    <div class="mrow">
+      <div class="mlabel">Story de funil</div>
+      <input id="m-story" type="text" placeholder="deixe vazio se não houver">
+    </div>
+    <div class="mrow">
+      <div class="mlabel">Evento</div>
+      <input id="m-ev" type="text" placeholder="deixe vazio se não houver">
+    </div>
+    <div class="mbtns">
+      <button onclick="closeModal()">Cancelar</button>
+      <button class="save" onclick="saveModal()">Salvar alterações</button>
+    </div>
+  </div>
+</div>
+
+<script>
+const IC={Engajamento:"b-eng","Conexão":"b-con","Autoridade":"b-aut","Conversão":"b-cvr"};
+
+let DATA=[
+  {d:1,dow:"Qua",reel:"Você foi programado para ser pobre",ri:"Engajamento",est:"Tax deed: o mercado que o banco não quer que você conheça",ei:"Autoridade",story:"The Quest ES — Dia 1/4: A dor da invisibilidade",ev:""},
+  {d:2,dow:"Qui",reel:"Como comprei meu 1º imóvel nos EUA sem falar inglês",ri:"Conexão",est:"Poupança vs Tax Lien: comparação de retorno real",ei:"Autoridade",story:"The Quest ES — Dia 2/4: A dor da ausência",ev:""},
+  {d:3,dow:"Sex",reel:"O governo americano leiloa imóveis. Você sabia?",ri:"Engajamento",est:"O que é Tax Deed em 1 imagem",ei:"Autoridade",story:"The Quest ES — Dia 3/4: A dor da instabilidade",ev:""},
+  {d:4,dow:"Sáb",reel:"Por que o rico pensa em ativos e você em salário",ri:"Conexão",est:"Frase: liberdade não se pede, se constrói",ei:"Conexão",story:"The Quest ES — Dia 4/4: CTA FOMO",ev:""},
+  {d:5,dow:"Dom",reel:"Como a família me motivou a mudar de vida",ri:"Conexão",est:"Frase: o dinheiro deve trabalhar por você",ei:"Conexão",story:"",ev:"The Quest ESPANHOL"},
+  {d:6,dow:"Seg",reel:"O dia em que decidi parar de sobreviver",ri:"Conexão",est:"Frase: o dinheiro deve trabalhar por você",ei:"Conexão",story:"Masterclass PT — Dia 2/4: Sonho adiado",ev:"The Quest ESPANHOL"},
+  {d:7,dow:"Ter",reel:"Seu dinheiro está morrendo enquanto você lê isso",ri:"Engajamento",est:"Quanto preciso para começar em Tax Deed?",ei:"Engajamento",story:"Masterclass PT — Dia 3/4: Medo de agir",ev:"The Quest ESPANHOL"},
+  {d:8,dow:"Qua",reel:"Imóvel não vai a zero. Ação sim.",ri:"Engajamento",est:"Checklist: como avaliar um imóvel antes do lance",ei:"Autoridade",story:"",ev:"Masterclass PT"},
+  {d:9,dow:"Qui",reel:"A semana que mudou minha relação com dinheiro",ri:"Conexão",est:"Mapa: fluxo completo de uma compra Tax Deed",ei:"Autoridade",story:"",ev:"Masterclass ES"},
+  {d:10,dow:"Sex",reel:"Essa oportunidade foi arrematada em 47 segundos",ri:"Conversão",est:"Dólar como proteção: por que diversificar fora do Brasil",ei:"Engajamento",story:"",ev:""},
+  {d:11,dow:"Sáb",reel:"Quebrando mito: precisa ser rico para investir nos EUA",ri:"Conexão",est:"Frase: um imóvel não te aposenta. Dez sim.",ei:"Conexão",story:"",ev:""},
+  {d:12,dow:"Dom",reel:"Domingo de bastidor: dentro de um leilão americano",ri:"Conexão",est:"Frase: método antes de money. Sempre.",ei:"Conexão",story:"",ev:""},
+  {d:13,dow:"Seg",reel:"A virada que mudou tudo para minha família",ri:"Conexão",est:"Frase: um imóvel não te aposenta. Dez sim.",ei:"Conexão",story:"",ev:""},
+  {d:14,dow:"Ter",reel:"Por que 90% dos brasileiros nunca vão investir no exterior",ri:"Engajamento",est:"Retorno médio de Tax Lien por estado americano",ei:"Autoridade",story:"The Game BR — Dia 1/4: Dor da corrida dos ratos",ev:""},
+  {d:15,dow:"Qua",reel:"Resultado real de aluno: 1º imóvel nos EUA",ri:"Conversão",est:"Como abrir conta nos EUA sendo brasileiro",ei:"Autoridade",story:"The Game BR — Dia 2/4: Anos de esforço sem retorno",ev:""},
+  {d:16,dow:"Qui",reel:"Risco real vs risco imaginário no investimento exterior",ri:"Engajamento",est:"Comparativo: imóvel no Brasil vs Tax Deed nos EUA",ei:"Autoridade",story:"The Game BR — Dia 3/4: O método que muda o jogo",ev:""},
+  {d:17,dow:"Sex",reel:"Como é trabalhar de onde quiser com renda em dólar",ri:"Conexão",est:"Dado: mercado imobiliário americano vale U$ 47 trilhões",ei:"Autoridade",story:"The Game BR — Dia 4/4: Última chance",ev:""},
+  {d:18,dow:"Sáb",reel:"Liberdade que o método trouxe para minha família",ri:"Conexão",est:"Frase: diversificar não é desconfiar do Brasil",ei:"Conexão",story:"Expedição Ranger — Dia 1/4: Dor de investir errado",ev:"The Game BR"},
+  {d:19,dow:"Dom",reel:"Bastidor: o que faço antes de cada lançamento",ri:"Conexão",est:"Frase: seu patrimônio é a melhor herança",ei:"Conexão",story:"Expedição Ranger — Dia 2/4: A jornada do caçador",ev:"The Game BR"},
+  {d:20,dow:"Seg",reel:"7 crenças que estão te sabotando financeiramente",ri:"Engajamento",est:"Janela de oportunidade: por que agir agora",ei:"Conversão",story:"Expedição Ranger — Dia 3/4: O campo de batalha real",ev:""},
+  {d:21,dow:"Ter",reel:"A lei americana protege o investidor estrangeiro",ri:"Autoridade",est:"Impostos: o que o brasileiro precisa saber",ei:"Autoridade",story:"Expedição Ranger — Dia 4/4: Vagas se fechando",ev:"",fer:true},
+  {d:22,dow:"Qua",reel:"Erros que já cometi e o que aprendi",ri:"Conexão",est:"Rentabilidade 2025: poupança, Selic, imóvel, Tax Deed",ei:"Autoridade",story:"Expedição Marcos — Dia 1/4: Dinheiro parado é dinheiro morto",ev:"Expedição Ranger"},
+  {d:23,dow:"Qui",reel:"Bastidor: dia de análise de leilão ao vivo",ri:"Autoridade",est:"Ferramentas gratuitas para pesquisar Tax Deed",ei:"Autoridade",story:"Expedição Marcos — Dia 2/4: De zero a portfólio americano",ev:"Expedição Ranger"},
+  {d:24,dow:"Sex",reel:"Quebrando mito: precisa falar inglês para investir",ri:"Engajamento",est:"Glossário: 10 termos de Tax Deed",ei:"Autoridade",story:"Expedição Marcos — Dia 3/4: O sistema por dentro",ev:""},
+  {d:25,dow:"Sáb",reel:"Como é minha semana de expedição",ri:"Conexão",est:"Frase: conhecimento sem ação é entretenimento",ei:"Conexão",story:"Retorno Expedição — Dia 1/4: O que a expedição revelou",ev:"Expedição Marcos"},
+  {d:26,dow:"Dom",reel:"De mãos dadas com quem acreditou primeiro",ri:"Conexão",est:"Frase: sozinho você vai mais rápido. Juntos, mais longe.",ei:"Conexão",story:"Retorno Expedição — Dia 2/4: Resultados reais do campo",ev:"Expedição Marcos"},
+  {d:27,dow:"Seg",reel:"500 brasileiros já investem nos EUA. Você ainda não?",ri:"Conversão",est:"Passo a passo: participar do seu 1º leilão",ei:"Autoridade",story:"Retorno Expedição — Dia 3/4: Método validado ao vivo",ev:""},
+  {d:28,dow:"Ter",reel:"Os 5 maiores leilões de Tax Deed deste mês",ri:"Autoridade",est:"Os melhores estados para Tax Deed em 2026",ei:"Autoridade",story:"Retorno Expedição — Dia 4/4: Última chamada",ev:""},
+  {d:29,dow:"Qua",reel:"30 dias de conteúdo. O que ainda te impede?",ri:"Conversão",est:"Últimas vagas da turma de abril",ei:"Conversão",story:"",ev:"Retorno Expedição"},
+  {d:30,dow:"Qui",reel:"Conexão: o porquê de tudo isso",ri:"Conexão",est:"Frase de encerramento do mês",ei:"Conexão",story:"",ev:""}
+];
+
+let editIdx=null;
+
+function cls(i){return IC[i]||"b-aut";}
+
+function renderGrid(){
+  const g=document.getElementById("grid");
+  g.innerHTML="";
+  DATA.forEach((t,i)=>{
+    const cell=document.createElement("div");
+    cell.className="cell";
+    let html=`<div class="dnum${t.fer?' fer':''}">${t.d}${t.fer?' · Feriado':''}</div>`;
+    html+=`<div class="block ${cls(t.ri)}" onclick="openModal(${i},'reel')"><div class="blabel">Reel</div><div class="btext">${t.reel}</div></div>`;
+    html+=`<div class="block ${cls(t.ei)}" onclick="openModal(${i},'est')"><div class="blabel">Estático</div><div class="btext">${t.est}</div></div>`;
+    if(t.story) html+=`<div class="block b-sto" onclick="openModal(${i},'story')"><div class="blabel">Story</div><div class="btext">${t.story}</div></div>`;
+    if(t.ev)    html+=`<div class="block b-evt" onclick="openModal(${i},'ev')"><div class="blabel">Evento</div><div class="btext">${t.ev}</div></div>`;
+    cell.innerHTML=html;
+    g.appendChild(cell);
+  });
+}
+
+function openModal(i,focus){
+  editIdx=i;
+  const t=DATA[i];
+  document.getElementById("m-title").textContent="Dia "+t.d+" — "+t.dow+(t.fer?" (Feriado)":"");
+  document.getElementById("m-reel").value=t.reel;
+  document.getElementById("m-ri").value=t.ri;
+  document.getElementById("m-est").value=t.est;
+  document.getElementById("m-ei").value=t.ei;
+  document.getElementById("m-story").value=t.story||"";
+  document.getElementById("m-ev").value=t.ev||"";
+  const rb=document.getElementById("m-ri-badge");
+  rb.textContent=t.ri; rb.className="mbadge "+cls(t.ri);
+  const eb=document.getElementById("m-ei-badge");
+  eb.textContent=t.ei; eb.className="mbadge "+cls(t.ei);
+  document.getElementById("m-ri").onchange=function(){rb.textContent=this.value;rb.className="mbadge "+cls(this.value);};
+  document.getElementById("m-ei").onchange=function(){eb.textContent=this.value;eb.className="mbadge "+cls(this.value);};
+  document.getElementById("overlay").classList.add("open");
+  setTimeout(()=>{
+    const map={reel:"m-reel",est:"m-est",story:"m-story",ev:"m-ev"};
+    const el=document.getElementById(map[focus]||"m-reel");
+    if(el){el.focus();el.select();}
+  },60);
+}
+
+function closeModal(){
+  document.getElementById("overlay").classList.remove("open");
+  editIdx=null;
+}
+
+function saveModal(){
+  if(editIdx===null)return;
+  DATA[editIdx].reel=document.getElementById("m-reel").value;
+  DATA[editIdx].ri=document.getElementById("m-ri").value;
+  DATA[editIdx].est=document.getElementById("m-est").value;
+  DATA[editIdx].ei=document.getElementById("m-ei").value;
+  DATA[editIdx].story=document.getElementById("m-story").value;
+  DATA[editIdx].ev=document.getElementById("m-ev").value;
+  closeModal();
+  renderGrid();
+}
+
+function exportHTML(){
+  const dataStr=JSON.stringify(DATA);
+  const current=document.documentElement.outerHTML;
+  const updated=current.replace(/let DATA=\[[\s\S]*?\];/,"let DATA="+dataStr+";");
+  const blob=new Blob([updated],{type:"text/html"});
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);
+  a.download="calendario_editorial_abril_2026.html";
+  a.click();
+}
+
+document.getElementById("overlay").addEventListener("click",function(e){
+  if(e.target===this)closeModal();
+});
+
+renderGrid();
+</script>
+</body>
+</html>
